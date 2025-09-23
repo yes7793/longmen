@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>藏经阁</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        * {            margin: 0;            padding: 0;            box-sizing: border-box;        }
+
+        /* 按钮位置参数 */ 
+        :root { 
+            /* 打卡读经按钮参数 */ 
+            --daka-top: 100vh; 
+            --daka-bottom: 31vh; 
+            --daka-left: 38vw; 
+            --daka-width: 280px; 
+            
+            /* 查阅藏经按钮参数 */ 
+            --chaxun-top: 0vh; 
+            --chaxun-bottom: 0vh; 
+            --chaxun-right: 53vw; 
+            --chaxun-width: 280px; 
+        }
+        
+        /* 返回按钮样式 */
+        .back-button {
+            position: absolute;
+            top: 2vh;
+            right: 2vw;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover img {
+            transform: scale(1.05);
+        }
+        
+        .back-button img {
+            width: 160px;
+            height: auto;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        /* 主内容容器 */
+        .main-content {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        /* 图片容器 */
+        .image-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            background: #000;
+            overflow-y: auto;
+        }
+        
+        /* 背景图片 */
+        .responsive-image {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center top;
+            display: block;
+        }
+        
+        /* 打卡读经按钮样式 */
+        .daka-button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        /* 查阅藏经按钮样式 */
+        .chaxun-button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        /* 可调整大小按钮图片 */
+        .resizable-button-image {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+            transition: all 0.3s ease;
+            animation: breathing 3s ease-in-out infinite;
+        }
+        
+        /* 呼吸闪烁动画 */
+        @keyframes breathing {
+            0%, 100% {
+                filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+                opacity: 1;
+            }
+            50% {
+                filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+                opacity: 0.9;
+            }
+        }
+        
+        /* 按钮悬停效果 */
+        .daka-button:hover .resizable-button-image,
+        .chaxun-button:hover .resizable-button-image {
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+            transform: scale(1.15);
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <div class="image-container">
+            <img src="image/藏经阁主页.png" alt="藏经阁" class="responsive-image">
+            
+            <!-- 打卡读经按钮 -->
+            <div class="daka-button" data-area="打卡读经" style="position: absolute; top: var(--daka-top); bottom: var(--daka-bottom); left: var(--daka-left); width: var(--daka-width);">
+                <img src="image/和小师妹打卡读经.png" alt="和小师妹打卡读经" class="resizable-button-image">
+            </div>
+            
+            <!-- 查阅藏经按钮 -->
+            <div class="chaxun-button" data-area="查阅藏经" style="position: absolute; top: var(--chaxun-top); bottom: var(--chaxun-bottom); right: var(--chaxun-right); width: var(--chaxun-width);">
+                <img src="image/查阅藏经.png" alt="查阅藏经" class="resizable-button-image">
+            </div>
+            
+            <!-- 返回按钮 -->
+            <button class="back-button" onclick="window.location.href = 'index.html'">
+                <img src="image/返回按钮.png" alt="返回">
+            </button>
+        </div>
+    
+    <script>
+        // 设置事件监听器
+        document.addEventListener('DOMContentLoaded', function() {
+            // 打卡读经按钮点击事件
+            document.querySelector('.daka-button').addEventListener('click', function() {
+                window.location.href = 'daka_page.html';
+            });
+        });
+    </script>
+</body>
+</html>

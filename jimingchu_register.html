@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记名弟子登记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            font-family: 'Microsoft YaHei', sans-serif;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* 图片容器 */
+        .image-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        /* 背景图片 */
+        .responsive-image {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center top;
+            display: block;
+            z-index: 1;
+        }
+
+        /* 返回按钮 */
+        .back-button {
+            position: absolute;
+            top: 2vh;
+            right: 2vw; /* 移到右侧 */
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover img {
+            transform: scale(1.05);
+        }
+
+        .back-button img {
+            width: 160px;
+            height: auto;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景图片容器 -->
+    <div class="image-container">
+        <img src="image/记名处 - 登记底图.png" alt="记名弟子登记背景" class="responsive-image">
+        
+        <!-- 返回按钮 -->
+        <button class="back-button" onclick="window.location.href='jimingchu.html'">
+            <img src="image/返回按钮.png" alt="返回">
+        </button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片加载测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .image-test {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .image-test img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .loading {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        pre {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>图片加载测试</h1>
+        
+        <div class="image-test">
+            <h3>后山·长老院.png</h3>
+            <div id="后山状态" class="status loading">加载中...</div>
+            <img id="后山图片" src="image/后山·长老院.png" alt="后山·长老院">
+        </div>
+        
+        <div class="image-test">
+            <h3>藏经阁.png (对比测试)</h3>
+            <div id="藏经阁状态" class="status loading">加载中...</div>
+            <img id="藏经阁图片" src="image/藏经阁.png" alt="藏经阁">
+        </div>
+        
+        <h3>调试信息</h3>
+        <pre id="debug-info">正在加载...</pre>
+    </div>
+    
+    <script>
+        // 记录页面加载时间
+        const startTime = new Date();
+        
+        // 图片加载状态检查函数
+        function checkImageLoad(imgElement, statusElement, imageName) {
+            const img = document.getElementById(imgElement);
+            const status = document.getElementById(statusElement);
+            
+            img.onload = function() {
+                status.textContent = `${imageName} 加载成功! 尺寸: ${img.width}x${img.height}px`;
+                status.className = 'status success';
+                updateDebugInfo(`${imageName} 加载成功`);
+            };
+            
+            img.onerror = function() {
+                status.textContent = `${imageName} 加载失败!`;
+                status.className = 'status error';
+                updateDebugInfo(`${imageName} 加载失败 - 可能的原因: 文件路径错误、文件不存在或权限问题`);
+                console.error(`${imageName} 加载失败:`, img.src);
+                // 尝试使用编码后的URL
+                try {
+                    const encodedUrl = encodeURI(img.src);
+                    if (encodedUrl !== img.src) {
+                        updateDebugInfo(`尝试使用编码后的URL: ${encodedUrl}`);
+                        const testImg = new Image();
+                        testImg.onload = function() {
+                            updateDebugInfo(`编码后的URL测试成功`);
+                        };
+                        testImg.onerror = function() {
+                            updateDebugInfo(`编码后的URL测试也失败`);
+                        };
+                        testImg.src = encodedUrl;
+                    }
+                } catch (e) {
+                    updateDebugInfo(`URL编码测试失败: ${e.message}`);
+                }
+            };
+            
+            img.onabort = function() {
+                status.textContent = `${imageName} 加载被中断!`;
+                status.className = 'status error';
+                updateDebugInfo(`${imageName} 加载被中断`);
+            };
+        }
+        
+        // 更新调试信息
+        function updateDebugInfo(message) {
+            const debugInfo = document.getElementById('debug-info');
+            const now = new Date();
+            const timeDiff = (now - startTime) / 1000;
+            debugInfo.textContent += `\n[${timeDiff.toFixed(2)}s] ${message}`;
+            debugInfo.scrollTop = debugInfo.scrollHeight;
+        }
+        
+        // 初始化调试信息
+        document.getElementById('debug-info').textContent = `页面加载时间: ${startTime.toLocaleString()}\nUser Agent: ${navigator.userAgent}`;
+        
+        // 检查图片文件是否存在于服务器上
+        function checkFileExistence(url, callback) {
+            const xhr = new XMLHttpRequest();
+            xhr.open('HEAD', url, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        callback(true);
+                    } else {
+                        callback(false, xhr.status);
+                    }
+                }
+            };
+            xhr.send();
+        }
+        
+        // 检查后山图片文件
+        const 后山图片Url = 'image/后山·长老院.png';
+        checkFileExistence(后山图片Url, function(exists, status) {
+            if (exists) {
+                updateDebugInfo(`文件检查: ${后山图片Url} 存在`);
+            } else {
+                updateDebugInfo(`文件检查: ${后山图片Url} 不存在或无法访问 (HTTP状态码: ${status})`);
+            }
+        });
+        
+        // 开始检查图片加载
+        checkImageLoad('后山图片', '后山状态', '后山·长老院.png');
+        checkImageLoad('藏经阁图片', '藏经阁状态', '藏经阁.png');
+        
+        // 尝试列出目录内容（这在浏览器中可能不工作，但值得一试）
+        updateDebugInfo('尝试检查document.domain: ' + document.domain);
+        updateDebugInfo('当前URL: ' + window.location.href);
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL编码测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .test-item {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .status {
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        code {
+            background: #f8f9fa;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>URL编码测试</h1>
+        
+        <h2>测试结果显示：</h2>
+        <p>尝试了多种方式加载'后山·长老院.png'图片，但似乎存在URL编码问题。</p>
+        
+        <div class="test-item">
+            <h3>1. 修复方案 - 使用简化的图片名</h3>
+            <p>我们将把'后山·长老院.png'复制为'houshan.png'，然后更新按钮代码使用这个更简单的文件名。</p>
+        </div>
+        
+        <script>
+            // 显示当前页面URL，供调试使用
+            document.write('<p><strong>当前页面URL:</strong> ' + window.location.href + '</p>');
+            
+            // 显示浏览器信息
+            document.write('<p><strong>浏览器信息:</strong> ' + navigator.userAgent + '</p>');
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>龍門</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <!-- 主内容 -->
+    <div class="main-content" id="mainContent">
+    <div class="image-container">
+        <img src="image/首页.png" alt="首页" class="responsive-image">
+        
+        <!-- 可调整大小的图片按钮 -->
+        <div class="resizable-button-container">
+            <div class="resizable-button" data-area="藏经阁" style="position: absolute; top: 25%; left: 15%; width: 150px;">
+                <img src="image/藏经阁.png" alt="藏经阁" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="后山·长老院" style="position: absolute; top: 9.5%; right: 11%; z-index: 220; width: 150px;">
+                <img src="image/后山·长老院.png" alt="后山·长老院" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="功德堂" style="position: absolute; top: 38%; left: 8%; width: 180px;">
+                <img src="image/功德堂主页标识.png" alt="功德堂" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="贺辰司" style="position: absolute; top: 37%; right: 6%; width: 170px;">
+                <img src="image/贺辰司.png" alt="贺辰司" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="内院" style="position: absolute; top: 35%; right: 41%; width: 130px;">
+                <img src="image/内院.png" alt="内院" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="天机阁" style="position: absolute; top: 19%; right: 28%; width: 80px;">
+                <img src="image/天机阁.png" alt="天机阁" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="议事堂" style="position: absolute; top: 17%; right: 39%; width: 150px;">
+                <img src="image/议事堂.png" alt="议事堂" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="记名处" style="position: absolute; top: 69%; left: 62%; width: 260px;">
+                <img src="image/记名处.png" alt="记名处" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="山门布告" style="position: absolute; top: 49%; left: 39%; width: 230px;">
+                <img src="image/山门布告.png" alt="山门布告" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="珍宝阁" style="position: absolute; top: 12%; left: 29%; width: 120px;">
+                <img src="image/珍宝阁.png" alt="珍宝阁" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="执事堂" style="position: absolute; top: 22%; left: 64%; width: 130px;">
+                <img src="image/执事堂.png" alt="执事堂" class="resizable-button-image">
+            </div>
+            
+            <div class="resizable-button" data-area="钟鼓楼" style="position: absolute; top: 26%; left: 73%; width: 120px;">
+                <img src="image/钟鼓楼.png" alt="钟鼓楼" class="resizable-button-image">
+            </div>
+        </div>
+    </div>
+    
+    <!-- 二级页面容器 -->
+    <div id="secondary-page" class="secondary-page hidden">
+        <div class="page-header">
+            <img id="page-title-image" src="title-image.png" alt="页面标题" class="page-title-image">
+        </div>
+        <div class="page-content">
+            <p id="page-description">这里是页面内容描述</p>
+            <div class="placeholder-content">
+                <img src="title-image.png" alt="内容图片" class="content-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- 内院特殊弹窗 -->
+    <div id="inner-court-modal" class="modal-overlay hidden">
+        <img src="image/内院弹窗.png" alt="内院弹窗" class="modal-image" style="max-width: 90%; max-height: 70vh; cursor: pointer;" onclick="closeInnerCourtModal()">
+        <!-- 返回主页按钮 -->
+        <div class="modal-back-button-container">
+            <img src="image/先行离开.png" alt="先行离开" class="modal-back-button" onclick="closeInnerCourtModal()" style="cursor: pointer;">
+        </div>
+    </div>
+
+    <!-- 天机阁特殊弹窗 -->
+    <div id="tianji-pavilion-modal" class="modal-overlay hidden">
+        <img src="image/养生保健推拿馆促销活动中国风长图海报.png" alt="天机阁弹窗" class="modal-image" style="max-width: 90%; max-height: 70vh; cursor: pointer;" onclick="closeTianjiPavilionModal()">
+        <!-- 返回主页按钮 -->
+        <div class="modal-back-button-container">
+            <img src="image/先行离开.png" alt="先行离开" class="modal-back-button" onclick="closeTianjiPavilionModal()" style="cursor: pointer;">
+        </div>
+    </div>
+
+    <!-- 闭合主内容div -->
+    </div>
+    
+    <script src="script.js"></script>
+    <!-- 热区管理器 -->
+
+
+
+</body>
+</html>

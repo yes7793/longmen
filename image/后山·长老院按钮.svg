@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7d358" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#f7d358" />
+    </linearGradient>
+  </defs>
+  <!-- 背景阴影 -->
+  <text x="150" y="55" font-family="'Ma Shan Zheng', 'STXingkai', cursive" font-size="40" text-anchor="middle" fill="rgba(0,0,0,0.3)" filter="blur(2px)">后山·长老院</text>
+  <!-- 金色文字 -->
+  <text x="150" y="52" font-family="'Ma Shan Zheng', 'STXingkai', cursive" font-size="40" text-anchor="middle" fill="url(#goldGradient)" font-weight="bold">后山·长老院</text>
+</svg>

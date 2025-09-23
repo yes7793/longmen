@@ -1,0 +1,137 @@
+/* 移动设备响应式优化 */
+
+/* 针对小屏幕设备的媒体查询 */
+@media (max-width: 768px) {
+    /* 调整背景图片容器 */
+    .image-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+    }
+    
+    /* 优化背景图片显示 */
+    .responsive-image {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+    
+    /* 调整可点击按钮大小和位置，确保触摸友好 */
+    .resizable-button {
+        transform-origin: center;
+        transition: transform 0.2s ease;
+        /* 增加触摸区域大小 */
+        padding: 10px;
+    }
+    
+    /* 调整弹窗样式以适应小屏幕 */
+    .modal-content {
+        width: 95% !important;
+        max-width: none !important;
+        padding: 15px !important;
+        margin: 20px !important;
+    }
+    
+    /* 调整弹窗内容文本大小 */
+    .modal-text p {
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+    }
+    
+    .modal-text .special-text {
+        font-size: 18px !important;
+    }
+    
+
+    
+    /* 调整热区和按钮的呼吸动画 */
+    @keyframes breathing {
+        0%, 100% {
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+            opacity: 1;
+        }
+        50% {
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+            opacity: 0.9;
+        }
+    }
+    
+    /* 为不同位置的按钮调整大小和位置，确保在小屏幕上合理分布 */
+    .resizable-button-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+    
+    /* 调整模态框覆盖层，确保在小屏幕上完全覆盖 */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: 100% !important;
+        background-color: rgba(0, 0, 0, 0.7) !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+    
+    /* 优化二级页面样式 */
+    #secondary-page {
+        padding: 15px !important;
+        max-height: 90vh !important;
+        overflow-y: auto;
+    }
+}
+
+/* 针对大屏幕的触摸优化 */
+@media (max-width: 1024px) {
+    /* 确保按钮有足够的触摸区域 */
+    .resizable-button {
+        min-width: 80px;
+        min-height: 80px;
+    }
+    
+    /* 调整按钮图片大小 */
+    .resizable-button-image {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+/* 触摸事件样式优化 */
+/* 触摸激活状态 */
+.resizable-button:active,
+.hotspot:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+/* 防止移动设备上的文本选择 */
+.no-select {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 优化滚动体验 */
+html, body {
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+}
+
+/* 优化锚点点击行为 */
+a, button, .resizable-button, .hotspot {
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}

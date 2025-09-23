@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记名处</title>
+    <style>
+        /* 呼吸闪烁动画 */
+        @keyframes breathing {
+            0%, 100% {
+                filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+                opacity: 1;
+            }
+            50% {
+                filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+                opacity: 0.9;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            font-family: 'Microsoft YaHei', sans-serif;
+            padding: 20px 0;
+            margin: 0;
+        }
+
+        /* 图片容器 - 与主页保持一致 */
+        .image-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        /* 背景图片 - 与主页保持一致 */
+        .responsive-image {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center top;
+            display: block;
+            z-index: 1;
+        }
+
+        /* 橘黄色蒙版 20%透明度 */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 165, 0, 0.2); /* 橘黄色 20%透明度 */
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* 内容容器 */
+        .content {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            min-height: calc(100vh - 40px);
+            box-sizing: border-box;
+        }
+
+        /* 热区容器 - 与主页热区覆盖层类似 */
+        .hotspot-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* 内部热区元素 */
+        .hotspot-container > .hotspot {
+            pointer-events: auto;
+        }
+
+        /* 热区样式 - 与主页保持一致 */
+        .hotspot {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* 确保热区可以进行transform操作 */
+            transform-origin: center;
+            will-change: transform, width, height;
+            /* 提高性能 */
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+
+        .hotspot:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+        }
+
+        /* 热区图片 - 与主页保持一致 */
+        .hotspot-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+            transition: all 0.3s ease;
+            animation: breathing 3s ease-in-out infinite;
+        }
+
+        .hotspot:hover .hotspot-image {
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+            transform: scale(1.1);
+        }
+
+        /* 标题容器 */
+        .title-container {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto;
+        }
+        
+        /* 内容容器 */
+        .content {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+
+        
+        /* 返回按钮 */
+        .back-button {
+            position: absolute;
+            top: 2vh;
+            right: 2vw; /* 移到右侧 */
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover img {
+            transform: scale(1.05);
+        }
+
+        .back-button img {
+            width: 160px;
+            height: auto;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景图片容器 -->
+    <div class="image-container">
+        <img src="image/记名处参考图.png" alt="记名处背景" class="responsive-image">
+        
+        <!-- 返回按钮 -->
+        <button class="back-button hotspot" onclick="window.location.href='index.html'" data-area="back-button">
+            <img src="image/返回按钮.png" alt="返回">
+        </button>
+    </div>
+    
+    <!-- 热区框容器 -->
+    <div class="hotspot-container" style="z-index: 99;">
+        <div class="hotspot" data-area="jmc3" style="top: 44%; left: 35%; transform: translateX(-50%); width: 40vw; max-width: 300px; z-index: 100;">
+            <img src="image/记名处-登记.png" alt="选项2" class="hotspot-image">
+        </div>
+        
+        <div class="hotspot" data-area="jmc2" style="top: 55%; left: 79%; transform: translateX(-50%); width: 40vw; max-width: 300px; z-index: 100;">
+            <img src="image/记名处-修改.png" alt="选项1" class="hotspot-image">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // DOM加载完成后再初始化热区调整器
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为热区添加点击事件
+            document.querySelectorAll('.hotspot').forEach(hotspot => {
+                hotspot.addEventListener('click', function() {
+                    const area = this.getAttribute('data-area');
+                    console.log('点击了：' + area);
+                    
+                    // 跳转逻辑
+                    if (area === 'jmc3') {
+                        // 选项二按钮 - 记名处-登记，跳转到三级页面
+                        window.location.href = 'jimingchu_register.html';
+                    } else if (area === 'jmc2') {
+                        // 选项一按钮 - 记名处-修改，跳转到三级页面
+                        window.location.href = 'jimingchu_modify.html';
+                    } else if (area === 'back-button') {
+                        // 返回按钮已在HTML中设置了跳转
+                    }
+                });
+            });
+
+            // 初始化记名处按钮调整器功能
+            initJimingchuButtonAdjuster();
+        });
+
+        // 记名处页面按钮调整器功能
+        function initJimingchuButtonAdjuster() {
+            // 创建调整面板
+            const adjusterPanel = document.createElement('div');
+            adjusterPanel.id = 'hotspot-adjuster';
+            adjusterPanel.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                background: rgba(0, 0, 0, 0.8);
+                color: white;
+                padding: 15px;
+                border-radius: 8px;
+                z-index: 1000;
+                font-size: 14px;
+                max-height: 80vh;
+                overflow-y: auto;
+                width: 300px;
+                min-width: 250px;
+                max-width: 500px;
+            `;
+            
+            // 创建调整手柄
+            const resizer = document.createElement('div');
+            resizer.style.cssText = `
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 5px;
+                height: 100%;
+                cursor: e-resize;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 0 8px 8px 0;
+            `;
+            adjusterPanel.appendChild(resizer);
+            
+            // 添加调整大小的功能
+            let isResizing = false;
+            
+            resizer.addEventListener('mousedown', function(e) {
+                isResizing = true;
+                document.body.style.userSelect = 'none';
+            });
+            
+            document.addEventListener('mousemove', function(e) {
+                if (!isResizing) return;
+                
+                const panelRect = adjusterPanel.getBoundingClientRect();
+                let newWidth = e.clientX - panelRect.left;
+                
+                // 限制最小和最大宽度
+                newWidth = Math.max(250, Math.min(500, newWidth));
+                
+                adjusterPanel.style.width = `${newWidth}px`;
+            });
+            
+            document.addEventListener('mouseup', function() {
+                isResizing = false;
+                document.body.style.userSelect = '';
+            });
+            
+            // 创建标题
+            const title = document.createElement('h3');
+            title.textContent = '记名处按钮调整器';
+            title.style.marginTop = '0';
+            title.style.marginBottom = '15px';
+            title.style.textAlign = 'center';
+            adjusterPanel.appendChild(title);
+            
+            // 创建按钮选择器
+            const buttonSelector = document.createElement('div');
+            buttonSelector.innerHTML = '<label for="hotspot-select">选择按钮：</label><select id="hotspot-select"></select><br><br>';
+            adjusterPanel.appendChild(buttonSelector);
+            
+            // 创建属性调整输入框
+            const propertiesDiv = document.createElement('div');
+            propertiesDiv.innerHTML = `
+                <label for="top-value">Top (%)：</label><input type="number" id="top-value" min="0" max="100" step="1"><br><br>
+                <label for="position-type">定位方式：</label><select id="position-type">
+                    <option value="left">左侧定位 (Left)</option>
+                    <option value="right">右侧定位 (Right)</option>
+                </select><br><br>
+                <label for="position-value">定位值 (%)：</label><input type="number" id="position-value" min="0" max="100" step="1"><br><br>
+                <label for="width-value">宽度 (px)：</label><input type="number" id="width-value" min="50" max="500" step="10"><br><br>
+            `;
+            adjusterPanel.appendChild(propertiesDiv);
+            
+            // 创建调整按钮
+            const adjustButton = document.createElement('button');
+            adjustButton.textContent = '应用调整';
+            adjustButton.style.cssText = `
+                width: 100%;
+                padding: 8px;
+                background: #4CAF50;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                margin-bottom: 10px;
+            `;
+            adjusterPanel.appendChild(adjustButton);
+            
+            // 创建导出调整结果按钮
+            const exportButton = document.createElement('button');
+            exportButton.textContent = '导出调整结果';
+            exportButton.style.cssText = `
+                width: 100%;
+                padding: 8px;
+                background: #2196F3;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                margin-bottom: 10px;
+            `;
+            adjusterPanel.appendChild(exportButton);
+            
+            // 创建重置按钮
+            const resetButton = document.createElement('button');
+            resetButton.textContent = '重置选中按钮';
+            resetButton.style.cssText = `
+                width: 100%;
+                padding: 8px;
+                background: #f44336;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            `;
+            adjusterPanel.appendChild(resetButton);
+            
+            // 创建代码显示区域
+            const codeDisplayDiv = document.createElement('div');
+            codeDisplayDiv.innerHTML = '<h4 style="margin-top: 15px; margin-bottom: 10px; text-align: center;">调整后的HTML代码</h4>';
+            
+            const codeTextArea = document.createElement('textarea');
+            codeTextArea.id = 'adjusted-code';
+            codeTextArea.style.cssText = `
+                width: 100%;
+                height: 150px;
+                padding: 8px;
+                font-family: monospace;
+                font-size: 12px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                resize: vertical;
+                background: rgba(255, 255, 255, 0.1);
+                color: #fff;
+            `;
+            codeDisplayDiv.appendChild(codeTextArea);
+            
+            // 创建复制按钮
+            const copyButton = document.createElement('button');
+            copyButton.textContent = '复制代码';
+            copyButton.style.cssText = `
+                width: 100%;
+                padding: 6px;
+                background: #FF9800;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                margin-top: 5px;
+                font-size: 12px;
+            `;
+            codeDisplayDiv.appendChild(copyButton);
+            
+            adjusterPanel.appendChild(codeDisplayDiv);
+            
+            // 添加调整面板到页面
+            document.body.appendChild(adjusterPanel);
+            
+            // 获取按钮元素和输入框
+            const buttonSelect = document.getElementById('hotspot-select');
+            const topInput = document.getElementById('top-value');
+            const positionTypeSelect = document.getElementById('position-type');
+            const positionValueInput = document.getElementById('position-value');
+            const widthInput = document.getElementById('width-value');
+            const hotspots = document.querySelectorAll('.hotspot:not([data-area="back-button"])'); // 排除返回按钮
+            
+            // 存储按钮的原始样式，用于重置
+            const originalStyles = {};
+            
+            // 填充按钮选择器
+            hotspots.forEach(hotspot => {
+                const area = hotspot.getAttribute('data-area');
+                if (area) {
+                    const option = document.createElement('option');
+                    option.value = area;
+                    
+                    // 根据area值设置显示名称
+                    if (area === 'jmc2') {
+                        option.textContent = '记名处-修改';
+                    } else if (area === 'jmc3') {
+                        option.textContent = '记名处-登记';
+                    } else {
+                        option.textContent = area;
+                    }
+                    
+                    buttonSelect.appendChild(option);
+                    
+                    // 保存原始样式
+                    const style = hotspot.style;
+                    originalStyles[area] = {
+                        top: style.top,
+                        left: style.left,
+                        right: style.right,
+                        width: style.width,
+                        transform: style.transform
+                    };
+                }
+            });
+            
+            // 选择按钮时更新输入框
+            buttonSelect.addEventListener('change', function() {
+                const selectedArea = this.value;
+                const selectedHotspot = Array.from(hotspots).find(btn => btn.getAttribute('data-area') === selectedArea);
+                
+                if (selectedHotspot) {
+                    const style = selectedHotspot.style;
+                    
+                    // 更新top值
+                    const topMatch = style.top.match(/(\d+(?:\.\d+)?)%/);
+                    if (topMatch) {
+                        topInput.value = parseFloat(topMatch[1]);
+                    }
+                    
+                    // 更新定位方式和值
+                    if (style.right && style.right !== 'auto') {
+                        positionTypeSelect.value = 'right';
+                        const rightMatch = style.right.match(/(\d+(?:\.\d+)?)%/);
+                        if (rightMatch) {
+                            positionValueInput.value = parseFloat(rightMatch[1]);
+                        }
+                    } else if (style.left && style.left !== 'auto') {
+                        positionTypeSelect.value = 'left';
+                        const leftMatch = style.left.match(/(\d+(?:\.\d+)?)%/);
+                        if (leftMatch) {
+                            positionValueInput.value = parseFloat(leftMatch[1]);
+                        }
+                    }
+                    
+                    // 更新宽度值
+                    const widthMatch = style.width.match(/(\d+(?:\.\d+)?)px/);
+                    if (widthMatch) {
+                        widthInput.value = parseInt(widthMatch[1]);
+                    }
+                }
+            });
+            
+            // 应用调整按钮点击事件
+            adjustButton.addEventListener('click', function() {
+                applyHotspotChanges();
+            });
+            
+            // 添加实时更新功能
+            topInput.addEventListener('input', function() {
+                applyHotspotChanges();
+            });
+            
+            positionTypeSelect.addEventListener('change', function() {
+                applyHotspotChanges();
+            });
+            
+            positionValueInput.addEventListener('input', function() {
+                applyHotspotChanges();
+            });
+            
+            widthInput.addEventListener('input', function() {
+                applyHotspotChanges();
+            });
+            
+            // 统一的应用更改函数
+            function applyHotspotChanges() {
+                const selectedArea = buttonSelect.value;
+                const selectedHotspot = Array.from(hotspots).find(btn => btn.getAttribute('data-area') === selectedArea);
+                
+                if (selectedHotspot) {
+                    // 只更新有值的输入框
+                    if (topInput.value) {
+                        const topValue = parseFloat(topInput.value);
+                        selectedHotspot.style.top = `${topValue}%`;
+                    }
+                    
+                    if (positionValueInput.value) {
+                        const positionValue = parseFloat(positionValueInput.value);
+                        const positionType = positionTypeSelect.value;
+                        selectedHotspot.style[positionType] = `${positionValue}%`;
+                        
+                        // 清除另一侧的定位
+                        if (positionType === 'left') {
+                            selectedHotspot.style.right = 'auto';
+                        } else {
+                            selectedHotspot.style.left = 'auto';
+                        }
+                    }
+                    
+                    if (widthInput.value) {
+                        const widthValue = parseInt(widthInput.value);
+                        selectedHotspot.style.width = `${widthValue}px`;
+                    }
+                    
+                    // 保持居中对齐
+                    selectedHotspot.style.transform = 'translateX(-50%)';
+                    
+                    // 更新代码显示区域
+                    updateCodeDisplay();
+                }
+            }
+            
+            // 导出调整结果按钮点击事件
+            exportButton.addEventListener('click', function() {
+                updateCodeDisplay();
+                alert('代码已生成，请复制下方的HTML代码并替换到jimingchu.html文件中！');
+            });
+            
+            // 复制按钮点击事件
+            copyButton.addEventListener('click', function() {
+                const codeTextArea = document.getElementById('adjusted-code');
+                codeTextArea.select();
+                codeTextArea.setSelectionRange(0, 99999); // 移动设备兼容
+                
+                try {
+                    document.execCommand('copy');
+                    alert('代码已复制到剪贴板！');
+                } catch (err) {
+                    console.error('复制失败:', err);
+                    alert('复制失败，请手动选择并复制代码');
+                }
+            });
+            
+            // 更新代码显示区域的函数
+            function updateCodeDisplay() {
+                const codeTextArea = document.getElementById('adjusted-code');
+                let codeOutput = '';
+                
+                hotspots.forEach(hotspot => {
+                    const area = hotspot.getAttribute('data-area');
+                    const style = hotspot.style;
+                    
+                    if (area) {
+                        const top = style.top;
+                        const left = style.left !== 'auto' ? style.left : '';
+                        const right = style.right !== 'auto' ? style.right : '';
+                        const width = style.width;
+                        
+                        // 获取按钮内的图片路径
+                        const img = hotspot.querySelector('img');
+                        const imgSrc = img ? img.getAttribute('src') : '';
+                        const imgAlt = img ? img.getAttribute('alt') : '';
+                        
+                        // 生成HTML代码
+                        let positionAttr = '';
+                        if (left) {
+                            positionAttr = `left: ${left}`;
+                        } else if (right) {
+                            positionAttr = `right: ${right}`;
+                        }
+                        
+                        codeOutput += `<div class="hotspot" data-area="${area}" style="top: ${top}; ${positionAttr}; transform: translateX(-50%); width: ${width}; max-width: 300px; z-index: 100;">
+`;
+                        codeOutput += `    <img src="${imgSrc}" alt="${imgAlt}" class="hotspot-image">
+`;
+                        codeOutput += `</div>
+
+`;
+                    }
+                });
+                
+                codeTextArea.value = codeOutput;
+            }
+            
+            // 重置按钮点击事件
+            resetButton.addEventListener('click', function() {
+                const selectedArea = buttonSelect.value;
+                const selectedHotspot = Array.from(hotspots).find(btn => btn.getAttribute('data-area') === selectedArea);
+                
+                if (selectedHotspot && originalStyles[selectedArea]) {
+                    const original = originalStyles[selectedArea];
+                    
+                    selectedHotspot.style.top = original.top;
+                    selectedHotspot.style.left = original.left;
+                    selectedHotspot.style.right = original.right;
+                    selectedHotspot.style.width = original.width;
+                    selectedHotspot.style.transform = original.transform;
+                    
+                    // 更新输入框
+                    const topMatch = original.top.match(/(\d+(?:\.\d+)?)%/);
+                    if (topMatch) {
+                        topInput.value = parseFloat(topMatch[1]);
+                    }
+                    
+                    if (original.right && original.right !== 'auto') {
+                        positionTypeSelect.value = 'right';
+                        const rightMatch = original.right.match(/(\d+(?:\.\d+)?)%/);
+                        if (rightMatch) {
+                            positionValueInput.value = parseFloat(rightMatch[1]);
+                        }
+                    } else if (original.left && original.left !== 'auto') {
+                        positionTypeSelect.value = 'left';
+                        const leftMatch = original.left.match(/(\d+(?:\.\d+)?)%/);
+                        if (leftMatch) {
+                            positionValueInput.value = parseFloat(leftMatch[1]);
+                        }
+                    }
+                    
+                    const widthMatch = original.width.match(/(\d+(?:\.\d+)?)px/);
+                    if (widthMatch) {
+                        widthInput.value = parseInt(widthMatch[1]);
+                    }
+                }
+            });
+            
+            // 初始化选择第一个按钮
+            if (buttonSelect.options.length > 0) {
+                buttonSelect.selectedIndex = 0;
+                // 手动触发change事件以更新输入框
+                const event = new Event('change');
+                buttonSelect.dispatchEvent(event);
+            }
+            
+            // 添加控制面板的显示/隐藏切换功能
+            const toggleButton = document.createElement('button');
+            toggleButton.id = 'toggle-adjuster';
+            toggleButton.textContent = '调整按钮';
+            toggleButton.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 8px 12px;
+                background: rgba(0, 0, 0, 0.8);
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                z-index: 1001;
+                font-size: 12px;
+            `;
+            document.body.appendChild(toggleButton);
+            
+            toggleButton.addEventListener('click', function() {
+                if (adjusterPanel.style.display === 'none') {
+                    adjusterPanel.style.display = 'block';
+                    toggleButton.textContent = '隐藏调整器';
+                } else {
+                    adjusterPanel.style.display = 'none';
+                    toggleButton.textContent = '调整按钮';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

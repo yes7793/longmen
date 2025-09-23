@@ -1,0 +1,403 @@
+/* 基础重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+    background: #f5f5f5;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* 图片容器 */
+.image-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: #000;
+    overflow-y: auto;
+}
+
+/* 背景图片 */
+.responsive-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center top;
+    display: block;
+}
+
+/* 热区覆盖层 */
+.hotspot-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* 热区样式 */
+.hotspot {
+    position: absolute;
+    cursor: pointer;
+    pointer-events: auto;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+}
+
+.hotspot:hover {
+    background: transparent;
+    border-color: transparent;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+/* 呼吸闪烁动画 */
+@keyframes breathing {
+    0%, 100% {
+        filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+        opacity: 0.8;
+    }
+    50% {
+        filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+        opacity: 1;
+    }
+}
+
+/* 热区图片 */
+.hotspot-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+    transition: all 0.3s ease;
+}
+
+/* 文字区域样式 */
+.character-glow {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    z-index: 60;
+}
+
+/* 文字贴合的热区形状 */
+.siguoya-hotspot {
+    clip-path: polygon(20% 0%, 100% 10%, 80% 100%, 0% 90%);
+}
+
+.yangshanbang-hotspot {
+    clip-path: polygon(10% 0%, 90% 10%, 95% 90%, 5% 100%);
+}
+
+/* 可调整大小按钮容器 */
+.resizable-button-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* 可调整大小按钮 */
+.resizable-button {
+    position: absolute;
+    cursor: pointer;
+    pointer-events: auto;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    /* 调整大小时的样式 */
+    resize: both;
+    min-width: 50px;
+    min-height: 30px;
+}
+
+/* 可调整大小按钮图片 */
+.resizable-button-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+    transition: all 0.3s ease;
+    animation: breathing 3s ease-in-out infinite;
+}
+
+/* 可调整大小按钮图片悬停效果 */
+.resizable-button:hover .resizable-button-image {
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    transform: scale(1.15);
+}
+
+/* 热区悬停效果 */
+.hotspot:hover .hotspot-image {
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    transform: scale(1.1);
+}
+
+/* 二级页面 */
+.secondary-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5f5dc 0%, #e6ddd4 100%);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.secondary-page.hidden {
+    transform: translateX(100%);
+}
+
+.secondary-page.show {
+    transform: translateX(0);
+}
+
+/* 页面头部 - 已移除按钮相关样式 */
+.page-header {
+    background: rgba(139, 69, 19, 0.95);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.page-title-image {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* 页面内容 */
+.page-content {
+    padding: 30px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#page-description {
+    font-size: 18px;
+    color: #8B4513;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.placeholder-content {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px dashed #8B4513;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    color: #8B4513;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content-image {
+    max-width: 100%;
+    max-height: 400px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .hotspot {
+        border-width: 1px;
+    }
+    
+    .page-header {
+        padding: 12px 15px;
+    }
+    
+    .page-content {
+        padding: 20px 15px;
+    }
+    
+    #page-description {
+        font-size: 16px;
+    }
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    transition: opacity 0.3s ease;
+}
+
+/* 先行离开按钮容器样式 */
+.modal-back-button-container {
+    position: absolute;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2010;
+}
+
+/* 先行离开按钮样式 */
+.modal-back-button {
+    width: 150px;
+    height: auto;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* 先行离开按钮悬停效果 */
+.modal-back-button:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+}
+
+/* 响应式设计 - 移动端先行离开按钮 */
+@media (max-width: 768px) {
+    .modal-back-button-container {
+        bottom: 30%;
+    }
+    .modal-back-button {
+        width: 120px;
+    }
+}
+
+/* 背景模糊效果 */
+.modal-overlay:not(.hidden) + * {
+    filter: blur(5px);
+    transition: filter 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #f5f5dc 0%, #e6ddd4 100%);
+    border-radius: 15px;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay:not(.hidden) .modal-content {
+    transform: scale(1);
+}
+
+.modal-overlay.hidden .modal-content {
+    transform: scale(0.8);
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-title-image {
+    max-height: 80px;
+    width: auto;
+}
+
+.modal-body {
+    text-align: center;
+    padding: 20px;
+}
+
+.modal-text p {
+    font-size: 18px;
+    color: #8B4513;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.modal-text .special-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: #8B4513;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+}
+
+.modal-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(139, 69, 19, 0.2);
+}
+
+/* 热区调整工具样式 */
+.hotspot {
+    /* 确保热区可以进行transform操作 */
+    transform-origin: center;
+    will-change: transform, width, height;
+    /* 提高性能 */
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* 调整模式下的热区样式 */
+.hotspot.selected {
+    outline: 2px dashed #ffd700;
+    z-index: 100 !important;
+}
+
+/* 调整手柄样式 */
+.hotspot-handle {
+    opacity: 0.8;
+    transition: all 0.2s ease;
+}
+
+.hotspot-handle:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* 确保热区覆盖层允许鼠标事件穿透 */
+.hotspot-overlay {
+    pointer-events: none;
+}
+
+.hotspot-overlay .hotspot {
+    pointer-events: auto;
+}

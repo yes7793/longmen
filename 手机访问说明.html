@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手机访问说明</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        ol, ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .tip {
+            background-color: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .warning {
+            background-color: #fdedd5;
+            border-left: 4px solid #e67e22;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .step {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+        code {
+            background-color: #f1f1f1;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: Consolas, Monaco, 'Andale Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>如何在手机浏览器上浏览龙门系统网站</h1>
+    
+    <div class="tip">
+        <p><strong>提示：</strong>由于系统限制，我们无法直接启动HTTP服务器。以下提供了两种方法让您在手机上访问网站。</p>
+    </div>
+    
+    <h2>方法一：使用文件浏览器直接打开（推荐）</h2>
+    
+    <div class="step">
+        <h3>步骤 1：确保手机和电脑在同一局域网</h3>
+        <p>请将您的手机连接到与电脑相同的Wi-Fi网络。</p>
+    </div>
+    
+    <div class="step">
+        <h3>步骤 2：在电脑上找到网站文件</h3>
+        <p>网站文件位于电脑的 <code>D:\龙门系统\龙门系统</code> 文件夹中。</p>
+    </div>
+    
+    <div class="step">
+        <h3>步骤 3：在手机上访问文件</h3>
+        <p>您可以使用以下任一方法：</p>
+        <ol>
+            <li>使用文件共享应用（如ShareIt、微信文件传输等）将整个网站文件夹发送到您的手机。</li>
+            <li>如果您的电脑支持网络共享，可以将 <code>D:\龙门系统\龙门系统</code> 文件夹设置为共享，然后在手机上通过文件浏览器访问共享文件夹。</li>
+            <li>使用USB数据线将网站文件复制到您的手机存储中。</li>
+        </ol>
+    </div>
+    
+    <div class="step">
+        <h3>步骤 4：在手机上打开网站</h3>
+        <p>将文件复制到手机后，使用手机的文件浏览器找到 <code>index.html</code> 文件，然后点击它使用手机浏览器打开。</p>
+    </div>
+    
+    <h2>方法二：尝试使用Python或Node.js启动服务器（需要安装相应软件）</h2>
+    
+    <div class="warning">
+        <p><strong>注意：</strong>此方法需要您的电脑上已安装Python或Node.js。如果未安装，建议使用方法一。</p>
+    </div>
+    
+    <div class="step">
+        <h3>使用Python（推荐）</h3>
+        <ol>
+            <li>打开电脑上的命令提示符（CMD）。</li>
+            <li>输入命令：<code>cd D:\龙门系统\龙门系统</code> 并按Enter键。</li>
+            <li>然后输入以下命令之一并按Enter键：</li>
+            <ul>
+                <li>如果安装了Python 3.x：<code>python -m http.server 8000</code></li>
+                <li>如果安装了Python 2.x：<code>python -m SimpleHTTPServer 8000</code></li>
+            </ul>
+            <li>打开手机浏览器，输入电脑的IP地址加端口号，格式为：<code>http://[电脑IP]:8000</code></li>
+        </ol>
+    </div>
+    
+    <div class="step">
+        <h3>使用Node.js</h3>
+        <ol>
+            <li>打开电脑上的命令提示符（CMD）。</li>
+            <li>输入命令：<code>cd D:\龙门系统\龙门系统</code> 并按Enter键。</li>
+            <li>然后输入以下命令并按Enter键：<code>npx http-server -p 8000</code></li>
+            <li>打开手机浏览器，输入电脑的IP地址加端口号，格式为：<code>http://[电脑IP]:8000</code></li>
+        </ol>
+    </div>
+    
+    <div class="tip">
+        <h3>如何查看电脑的IP地址？</h3>
+        <ol>
+            <li>在电脑上打开命令提示符（CMD）。</li>
+            <li>输入命令：<code>ipconfig</code> 并按Enter键。</li>
+            <li>找到 "无线局域网适配器 WLAN" 或 "以太网适配器 以太网" 部分。</li>
+            <li>在该部分中查找 "IPv4 地址"，后面的数字就是您电脑的IP地址（例如：192.168.1.100）。</li>
+        </ol>
+    </div>
+    
+    <h2>网站主要功能</h2>
+    <p>本网站包含以下主要内容：</p>
+    <ul>
+        <li>藏经阁 - 包含各种文档和资料</li>
+        <li>内院 - 核心功能区域</li>
+        <li>天机阁 - 特殊功能区域</li>
+        <li>其他多个功能区域</li>
+    </ul>
+    
+    <p>网站已经过优化，可以在手机浏览器上正常显示和交互。您可以点击各个区域的按钮来浏览不同的内容。</p>
+</body>
+</html>
